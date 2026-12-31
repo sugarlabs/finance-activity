@@ -47,8 +47,9 @@ def evaluate(value):
                 return binOps[type(node.op)](left, right)
             elif isinstance(node, ast.UnaryOp):
                 return unOps[type(node.op)](_eval(node.operand))
-            elif isinstance(node, ast.Num):
-                return node.n
+            elif (isinstance(node, ast.Constant)
+                    and isinstance(node.value, (int, float))):
+                return node.value
             else:
                 return None
             return _eval(node.body)
