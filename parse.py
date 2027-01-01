@@ -47,8 +47,9 @@ def evaluate(value):
                 return binOps[type(node.op)](left, right)
             elif isinstance(node, ast.UnaryOp):
                 return unOps[type(node.op)](_eval(node.operand))
-            elif isinstance(node, ast.Num):
-                return node.n
+            elif (isinstance(node, ast.Constant)
+                    and type(node.value) in (int, float)):
+                return node.value
             else:
                 return None
             return _eval(node.body)
@@ -87,6 +88,8 @@ if __name__ == "__main__":
         ['4/2-1', 1.0],
         ['1.5', 1.5],
         ['-1.7', -1.7],
+        ['True', None],
+        ['True+2', None],
     ]
     for test in tests:
         text, expected = test
